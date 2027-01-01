@@ -1,0 +1,19 @@
+{
+  "background_color": "#f7f3ea",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "MINDORA",
+  "orientation": "any",
+  "scope": "/MINDORA-/",
+  "short_name": "Mindora",
+  "start_url": "/MINDORA-/",
+  "theme_color": "#4c6150",
+  "description": "A daily inspiration and self-growth app featuring motivational quotes, affirmations and positive reminders.",
+  "id": "/MINDORA-/",
+  "lang": "en",
+  "categories": [
+    "education",
+    "health",
+    "lifestyle"
+  ]
+}
