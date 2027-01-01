@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mindora</title>
+<meta name="claude:search" content="Mindora is a calm daily inspiration app with quotes, affirmations, motivation, short personal growth articles, favorites, reminder settings and a profile. It is styled in cream, sage green and soft gold.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F7F3EA;--white:#FFFDF9;--sage:#8A9E85;--deep:#4C6150;--mist:#E4EADF;--gold:#B8975A;--ink:#2F382F;--soft:#6F776C;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--cream);color:var(--ink);font:15px/1.55 'DM Sans',system-ui,sans-serif}
+#app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 170px)}
+h1,h2,h3,.q{font-family:var(--serif);font-weight:600;line-height:1.2}h1{font-size:34px}h2{font-size:24px;margin:28px 0 12px}h3{font-size:21px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font:600 22px var(--serif);letter-spacing:.06em;color:var(--deep);display:flex;gap:8px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--mist);border:1px solid var(--gold);font:600 20px var(--serif);color:var(--deep)}
+.muted{color:var(--soft);font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--gold)}
+.card{background:var(--white);border-radius:22px;padding:20px;margin-bottom:12px;box-shadow:0 6px 24px rgba(76,97,80,.08);border:1px solid rgba(184,151,90,.16)}
+.hero{background:linear-gradient(155deg,#58705C,#8A9E85);color:#FFFDF9;border:0;padding:28px 24px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid #D9BF86;right:-70px;top:-70px;opacity:.6;box-shadow:0 0 0 24px rgba(217,191,134,.12)}
+.hero .eyebrow{color:#EBD7A8}.hero .q{font-size:30px;margin:14px 0}.hero .muted{color:#EEF2EA}
+.q{font-size:23px;font-style:italic;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.heart{width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--deep);font-size:21px;flex:none;position:relative;z-index:1}
+.heart[aria-pressed=true]{background:var(--gold);color:#FFFDF9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{text-align:left;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
+.chip{white-space:nowrap;padding:9px 16px;border-radius:99px;background:var(--white);border:1px solid var(--mist)}
+.chip.on{background:var(--deep);color:#FFFDF9;border-color:var(--deep)}
+.btn{background:var(--deep);color:#FFFDF9;border-radius:99px;padding:12px 22px;font-weight:500}
+.art{display:block;width:100%;text-align:left}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--mist)}.line:last-child{border:0}
+input[type=text],input[type=time]{background:var(--cream);border:1px solid var(--mist);border-radius:12px;padding:9px 12px;min-width:0}
+.sw{width:52px;height:30px;border-radius:99px;background:#CFD3C8;position:relative;flex:none}.sw:after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--deep)}.sw[aria-checked=true]:after{left:25px}
+ol,ul{padding-left:20px;margin-top:10px}li{margin-bottom:8px}
+</style>
+<main id="app"></main>
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--cream)}
+.ad{height:52px;border:1px dashed var(--sage);border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:12px;color:var(--soft);margin-bottom:6px}
+nav{display:flex;background:var(--white);border-radius:24px;padding:6px;box-shadow:0 8px 30px rgba(47,56,47,.14)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--soft);padding:7px 0;border-radius:18px;min-width:0}
+nav button.on{background:var(--mist);color:var(--deep);font-weight:700}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:16px;right:16px;max-width:428px;margin:auto;transform:translateY(-200px);transition:.35s;visibility:hidden}
+.toast.show{transform:none;visibility:visible}
+</style>
+<div class="dock"><div class="ad">Advertisement space (AdMob banner)</div><nav id="nav" aria-label="Main"></nav></div>
+<div class="toast card" id="toast" role="status"></div>
+<script>
+const QUOTES=[["A journey of a thousand miles begins with a single step.","Lao Tzu"],["Very little is needed to make a happy life.","Marcus Aurelius"],["We suffer more often in imagination than in reality.","Seneca"],["No great thing is created suddenly.","Epictetus"],["Nothing great was ever achieved without enthusiasm.","Ralph Waldo Emerson"],["The soul becomes dyed with the colour of its thoughts.","Marcus Aurelius"],["Trust thyself: every heart vibrates to that iron string.","Ralph Waldo Emerson"]];
+const MESSAGES=["Begin gently. A calm start is still a strong start.","You do not need the whole path today, only the next step.","Make room for one thing that matters to you.","Progress counts, even when it is quiet.","Be as patient with yourself as you would be with a friend.","Small promises kept build deep confidence.","Rest is part of the work of growing."];
+const AFF={"Self-worth":["I am worthy of kindness, including my own.","I do not need to be perfect to be valued.","My voice deserves to be heard.","I am allowed to take up space."],"Calm":["I can meet this moment one breath at a time.","I release what I cannot control.","Peace is something I can practise.","I give myself permission to slow down."],"Growth":["I am learning, and learning takes time.","Every day offers me a fresh beginning.","I can do hard things in small pieces.","My mistakes teach me; they do not define me."],"Gratitude":["There is something good in today, and I will notice it.","I am thankful for how far I have come.","I appreciate the people who support me.","Enough can be found in ordinary moments."]};
+const MOT={"Confidence":["Confidence often arrives after you begin, not before.","Speak to yourself like someone you believe in.","You have handled new things before. You can learn this one too."],"Success":["Define success in your own words, then walk toward it.","Steady effort outlasts a burst of excitement.","Finish one thing today and let that be a win."],"Discipline":["Discipline is keeping a promise to your future self.","Make the good habit easy and the distraction harder.","Missed a day? Return the next one without drama."],"Self-improvement":["Compare yourself with who you were, not with who they are.","Curiosity takes you further than self-criticism.","One small change, repeated, becomes part of you."]};
+const ARTS=[["Habits","The two-minute start","2 min","Starting is usually the hardest part. Shrink a new habit until it takes about two minutes, so there is little to resist.",["Read one page instead of a chapter.","Put your walking shoes by the door.","Attach the habit to something you already do, such as making tea."]],["Focus","One thing at a time","2 min","Switching between tasks costs attention. A short protected block helps you do better work with less strain.",["Choose one task before you begin.","Put your phone in another room.","Work for 25 minutes, then take a 5 minute break."]],["Wellbeing","A calmer evening","2 min","A predictable wind-down tells your mind the day is closing.",["Dim the lights an hour before bed.","Write tomorrow's top three tasks so you can set them down.","Keep a regular bedtime where you can."]],["Confidence","Keep an evidence list","1 min","It is easy to forget what you have already done well. A written record gives you something solid on doubtful days.",["Each evening, note one thing you handled.","Include small efforts, not only results.","Reread the list before a challenge."]],["Relationships","Listen to understand","2 min","Feeling heard builds trust, and it is a skill you can practise.",["Let the other person finish.","Repeat back what you understood.","Ask whether they want advice or simply company."]]];
+const ICON={Home:"M3 11l9-8 9 8M5 10v10h14V10",Affirm:"M12 3v3M12 18v3M3 12h3M18 12h3M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z",Inspire:"M12 3c1 4 6 5 6 10a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 2 2s1-3 1-6z",Grow:"M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7zM12 15c0-4 3-6 8-6 0 4-3 6-8 6z",Saved:"M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"};
+const DEF={name:"",fav:[],on:false,time:"08:00",topic:"Quotes",done:[]};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.mindora||"{}")}}catch(e){}
+let tab="Home",affCat="Calm",motCat="Confidence",art=null,filter="All";
+const save=()=>{try{localStorage.mindora=JSON.stringify(S)}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dayKey=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const pick=a=>a[dayKey()%a.length];
+const heart=(t,type,by="")=>{const on=S.fav.some(f=>f.t===t);return `<button class="heart" aria-pressed="${on}" aria-label="${on?"Remove from":"Save to"} favorites" data-fav="${esc(t)}" data-type="${type}" data-by="${esc(by)}">${on?"♥":"♡"}</button>`};
+const card=(t,type,by="")=>`<div class="card"><p class="q">${esc(t)}</p><div class="row"><span class="muted">${esc(by||type)}</span>${heart(t,type,by)}</div></div>`;
+const chips=(list,cur,key)=>`<div class="chips">${list.map(c=>`<button class="chip ${c===cur?"on":""}" data-${key}="${c}">${c}</button>`).join("")}</div>`;
+const views={
+Home(){const h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",[q,by]=pick(QUOTES),a=pick(ARTS),today=S.done.includes(dayKey());
+return `<p class="muted">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</p><h1>${g}${S.name?", "+esc(S.name):""}</h1>
+<p style="margin:6px 0 18px">${pick(MESSAGES)}</p>
+<div class="card hero"><div class="eyebrow">Quote of the day</div><p class="q">“${q}”</p><div class="row"><span class="muted">${by}</span>${heart(q,"Quote",by)}</div></div>
+<h2>Today's affirmation</h2>${card(pick(Object.values(AFF).flat()),"Affirmation")}
+<div class="card"><h3>${today?"You showed up today":"Take a quiet moment"}</h3><p class="muted">${today?"Days you've checked in: "+S.done.length:"Breathe in for four, out for six, then check in."}</p>${today?"":'<button class="btn" data-check style="margin-top:12px">Check in</button>'}</div>
+<h2>Explore</h2><div class="grid"><button class="card" data-go="Affirm"><h3>Affirmations</h3><span class="muted">Words to carry</span></button><button class="card" data-go="Inspire"><h3>Motivation</h3><span class="muted">Find your spark</span></button></div>
+<h2>Today's read</h2><button class="card art" data-art="${ARTS.indexOf(a)}"><span class="eyebrow">${a[0]} · ${a[2]}</span><h3>${a[1]}</h3></button>`},
+Affirm(){return `<h1>Daily affirmations</h1><p class="muted">Read each one slowly. Say it aloud if you like.</p>${chips(Object.keys(AFF),affCat,"aff")}${AFF[affCat].map(t=>card(t,"Affirmation")).join("")}`},
+Inspire(){return `<h1>Motivation</h1><p class="muted">A little courage for the day ahead.</p>${chips(Object.keys(MOT),motCat,"mot")}${MOT[motCat].map(t=>card(t,"Motivation")).join("")}`},
+Grow(){if(art!==null){const a=ARTS[art];return `<button class="chip" data-back>← All articles</button><div class="card" style="margin-top:14px"><span class="eyebrow">${a[0]} · ${a[2]}</span><h1>${a[1]}</h1><p style="margin-top:12px">${a[3]}</p><h2>Try this</h2><ol>${a[4].map(x=>`<li>${x}</li>`).join("")}</ol></div>`}
+return `<h1>Personal growth</h1><p class="muted" style="margin-bottom:16px">Short reads with practical steps.</p>${ARTS.map((a,i)=>`<button class="card art" data-art="${i}"><span class="eyebrow">${a[0]} · ${a[2]}</span><h3>${a[1]}</h3><span class="muted">${a[3].split(".")[0]}.</span></button>`).join("")}`},
+Saved(){const l=S.fav.filter(f=>filter==="All"||f.type===filter);return `<h1>Favorites</h1>${chips(["All","Quote","Affirmation","Motivation"],filter,"filter")}${l.length?l.map(f=>card(f.t,f.type,f.by)).join(""):'<div class="card"><h3>Nothing saved here yet</h3><p class="muted">Tap a ♡ to keep words you want to return to.</p></div>'}`},
+Profile(){return `<button class="chip" data-go="Home">← Home</button><h1 style="margin-top:14px">Your space</h1><p class="muted">${S.fav.length} saved · ${S.done.length} check-in days</p>
+<h2>Profile</h2><div class="card"><label class="line">Your name <input type="text" id="name" maxlength="24" value="${esc(S.name)}" placeholder="Add name"></label></div>
+<h2>Daily reminder</h2><div class="card"><div class="line">Remind me daily<button class="sw" role="switch" aria-checked="${S.on}" aria-label="Daily reminder" data-sw></button></div><label class="line">Time<input type="time" id="time" value="${S.time}"></label><div class="line">Send me</div>${chips(["Quotes","Affirmations","Motivation"],S.topic,"topic")}<button class="btn" data-test>Preview notification</button><p class="muted" style="margin-top:10px">This preview saves your choices. Real notifications need the installed Android or iOS app.</p></div>
+<h2>Settings</h2><div class="card"><div class="line">Saved on<span class="muted">This device only</span></div><div class="line">Clear my data<button class="chip" data-reset>Clear</button></div></div>`}
+};
+let armed=false;
+function draw(){$("app").innerHTML=`<div class="top"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON.Grow}"/></svg>Mindora</span><button class="av" data-go="Profile" aria-label="Profile and settings">${esc((S.name[0]||"M").toUpperCase())}</button></div>${views[tab]()}`;
+$("nav").innerHTML=Object.keys(ICON).map(k=>`<button class="${k===tab?"on":""}" data-go="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${k}</button>`).join("")}
+let timer;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let top=false;
+if(d.go){tab=d.go;art=null;top=true}
+else if("fav" in d){const i=S.fav.findIndex(f=>f.t===d.fav);i<0?S.fav.unshift({t:d.fav,type:d.type,by:d.by}):S.fav.splice(i,1)}
+else if(d.aff)affCat=d.aff;else if(d.mot)motCat=d.mot;else if(d.filter)filter=d.filter;else if(d.topic)S.topic=d.topic;
+else if(d.art){tab="Grow";art=+d.art;top=true}
+else if("back" in d){art=null;top=true}
+else if("check" in d)S.done.push(dayKey());
+else if("sw" in d)S.on=!S.on;
+else if("test" in d){const msg=S.topic==="Quotes"?pick(QUOTES)[0]:S.topic==="Affirmations"?pick(Object.values(AFF).flat()):pick(Object.values(MOT).flat());$("toast").innerHTML=`<span class="eyebrow">Mindora · preview</span><p class="q">${msg}</p>`;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),4000);return}
+else if("reset" in d){if(!armed){armed=true;b.textContent="Tap again";return}S={...DEF,fav:[],done:[]};armed=false}
+save();draw();if(top)scrollTo(0,0)});
+document.addEventListener("input",e=>{if(e.target.id==="name")S.name=e.target.value.trim();else if(e.target.id==="time")S.time=e.target.value;else return;save()});
+draw();
+</script></body></html>
